@@ -1,0 +1,178 @@
+/* Executive Translation: editorial redesign (Dec 2026)
+   Loaded after each page's inline styles. Black-and-white like the ET logo,
+   newspaper typography, one accent: editor's red pencil.
+   Fonts: Newsreader (headlines and reading text), Public Sans (labels, nav, buttons). */
+
+:root {
+  --ink: #111111;
+  --ink-mid: #2e2e2c;
+  --ink-light: #5a5a56;
+  --cream: #fbfaf7;
+  --cream-mid: #f2f0eb;
+  --cream-dark: #d9d6cf;
+  --gold: #111111;
+  --gold-light: #f08a7e;
+  --gold-dark: #111111;
+  --gold-pale: rgba(179, 38, 30, .08);
+  --rule: rgba(17, 17, 17, .16);
+  --white: #ffffff;
+  --red: #b3261e;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Public Sans', system-ui, sans-serif;
+  --focus-ring: 0 0 0 3px rgba(179, 38, 30, .55);
+}
+
+body { background: var(--cream); color: var(--ink); }
+
+/* ---------- Type ---------- */
+h1, h2, h3, .pkg-name, .tier-name { font-family: var(--serif) !important; letter-spacing: -.01em; }
+h1 { font-weight: 500 !important; letter-spacing: -.02em; }
+h2 { font-weight: 500 !important; }
+h1 em, h2 em { color: var(--ink-mid) !important; font-style: italic; }
+::selection { background: rgba(179, 38, 30, .18); }
+
+/* Kickers: a short rule and plain small caps instead of wide-tracked labels */
+.section-eyebrow, .hero-eyebrow, .logos-label, .hero-card-label, .reframe-label,
+.pkg-includes-label, .sp-kicker, .ar-kicker, .bk-kicker, .footer-col-label {
+  font-family: var(--sans) !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+}
+.section-eyebrow, .sp-kicker {
+  display: inline-block;
+  border-top: 3px solid var(--ink);
+  padding-top: .55rem;
+}
+.section-eyebrow--light, .sp-sec.dark .sp-kicker, .footer-col-label { color: var(--cream) !important; border-color: var(--cream) !important; }
+.hero-eyebrow::before { display: none !important; }
+
+/* ---------- Header and logo ---------- */
+.site-nav { background: rgba(251, 250, 247, .96) !important; border-bottom: 1px solid var(--ink) !important; box-shadow: none !important; }
+.nav-brand { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+.nav-brand img { height: 52px !important; width: auto !important; }
+.nav-list a { font-family: var(--sans); letter-spacing: .04em !important; color: var(--ink) !important; }
+.nav-list a:hover { color: var(--red) !important; }
+.nav-list .nav-cta-link, .nav-cta-link { background: var(--ink) !important; color: #fff !important; border-radius: 0 !important; }
+.nav-list .nav-cta-link:hover, .nav-cta-link:hover { background: var(--red) !important; color: #fff !important; }
+
+/* ---------- Buttons: square, black, red on hover ---------- */
+.btn { border-radius: 0 !important; font-family: var(--sans) !important; letter-spacing: .05em !important; }
+.btn-gold, .btn-primary { background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; }
+.btn-gold:hover, .btn-primary:hover { background: var(--red) !important; border-color: var(--red) !important; box-shadow: none !important; transform: none !important; }
+.btn-ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--ink) !important; }
+.btn-ghost:hover { background: var(--ink) !important; color: #fff !important; }
+.section-dark .btn-ghost, .sp-sec.dark .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
+
+/* ---------- Links ---------- */
+main a:not(.btn):not(.nav-cta-link):not(.in-card) { text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--red) !important; }
+.section-dark a, .kendra-strip a { text-decoration-color: var(--gold-light) !important; }
+
+/* Section headlines: one consistent size */
+.clarity-content > h2, .problem-section h2, .scorecard-section h2, .faq-section h2, .book-section h2,
+.section > .wrap > h2, .section > .wrap--mid > h2, .section .wrap--narrow > h2 {
+  font-size: clamp(2rem, 4vw, 2.9rem) !important; line-height: 1.1 !important; font-weight: 500 !important; margin-bottom: 1rem;
+}
+.hero-strong-sub { color: var(--ink-mid) !important; font-family: var(--serif) !important; }
+
+/* ---------- Boxes become ruled columns ---------- */
+.hero-card, .clarity-card, .pkg, .problem-card, .testimonial, .ld-card, .faq-book-card,
+.insight-highlight-box, .tier, .sp-who div, .in-card, .ba, .reframe {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.hero-card, .clarity-card, .pkg, .tier { border: 1px solid var(--ink) !important; border-top: 6px solid var(--ink) !important; background: var(--white) !important; }
+.pkg--featured, .tier.feat { border-color: var(--ink) !important; border-top-color: var(--red) !important; transform: none !important; }
+.pkg-badge, .tier-badge { background: var(--red) !important; color: #fff !important; border-radius: 0 !important; }
+
+.problem-card, .sp-who div, .ld-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid currentColor !important;
+  padding: 1.1rem 0 0 !important;
+}
+
+/* ---------- Sections: one paper colour, separated by rules ---------- */
+.section, .section-alt, .clarity-section, .scorecard-section, .faq-section, .book-section,
+.problem-section, .sp-sec, .sp-sec.alt, .hero, .sp-hero, .ar-hero, #ld-budget {
+  background: var(--cream) !important;
+  background-image: none !important;
+}
+.section + .section, .clarity-section, .scorecard-section, .faq-section, .book-section,
+.problem-section, #ld-budget, .sp-sec, #services, #process { border-top: 1px solid var(--ink); }
+.logos-section { background: var(--cream) !important; border-top: 1px solid var(--ink) !important; border-bottom: 0 !important; }
+.logos-grid img { filter: grayscale(1) contrast(1.2); opacity: .75; }
+
+/* Problem section was dark: now paper, black text */
+.problem-section, .problem-section h2, .problem-section h3, .problem-section p { color: var(--ink) !important; }
+.problem-section p { color: var(--ink-mid) !important; }
+.problem-section .section-eyebrow { color: var(--ink) !important; border-color: var(--ink) !important; }
+.problem-card h3 { color: var(--ink) !important; font-style: italic; }
+.reframe { background: var(--white) !important; border: 1px solid var(--ink) !important; }
+.reframe-item { border-radius: 0 !important; }
+.reframe-col:last-child .reframe-item { background: var(--white) !important; border: 1px solid var(--ink) !important; border-left: 4px solid var(--red) !important; color: var(--ink) !important; }
+.reframe-col:first-child .reframe-item { background: transparent !important; }
+
+/* Testimonials: the one dark band, set as pull quotes */
+.section-dark { background: var(--ink) !important; }
+.section-dark h2 { color: var(--cream) !important; }
+.testimonial {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(251, 250, 247, .45) !important;
+  padding: 1.5rem 0 0 !important;
+}
+.testimonial-text {
+  font-family: var(--serif) !important;
+  font-size: 1.22rem !important;
+  line-height: 1.5 !important;
+  color: var(--cream) !important;
+}
+.testimonial-text::before { content: "\201C"; display: block; font-family: var(--serif); font-size: 4rem; line-height: .6; color: var(--gold-light); margin-bottom: .5rem; }
+.testimonial-author a { color: var(--cream) !important; font-family: var(--sans); font-size: .85rem; font-weight: 600; letter-spacing: .02em; }
+
+/* About strip */
+.kendra-strip { background: var(--ink) !important; border-top: 1px solid rgba(251, 250, 247, .2); }
+.kendra-avatar, .kendra-avatar img { border-radius: 0 !important; }
+.kendra-avatar { border: 0 !important; }
+
+/* Method steps */
+.process, .process-step { border-radius: 0 !important; background: transparent !important; border-color: var(--ink) !important; }
+.process-num { color: var(--red) !important; font-family: var(--serif) !important; }
+
+/* Before/after translations use the red pencil */
+.ba .a, .reframe-col:last-child .reframe-item { border-left-color: var(--red) !important; }
+.ba .b, .struck { text-decoration-color: var(--red) !important; }
+.ba .a-lab, .ar-pull, .sp-pull { border-left-color: var(--red) !important; }
+
+/* FAQ */
+.faq-item { border-radius: 0 !important; border-color: var(--ink) !important; }
+.ba .a-lab, .process-num, .clarity-day, .pkg-inc::before { color: var(--red) !important; }
+
+/* Footer */
+.footer-top { background: var(--ink) !important; }
+.footer-brand-img { height: 56px !important; width: auto !important; background: none !important; padding: 0 !important; border: 0 !important; }
+.footer-cta-box { border-radius: 0 !important; background: transparent !important; border: 1px solid rgba(251, 250, 247, .3) !important; }
+.footer-cta-box .btn { background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream) !important; }
+.footer-bottom { background: #000 !important; }
+.footer-bottom, .footer-copy { color: rgba(251, 250, 247, .6) !important; }
+
+/* Byline under the homepage headline */
+.byline { font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; color: var(--ink-light); margin-bottom: 1.5rem; }
+.byline strong { color: var(--ink); font-weight: 700; }
+.byline a { color: var(--red); }
+
+/* Dark bands: invert buttons */
+.bk-hero .btn-gold, .section-dark .btn-gold, .bk-next .btn-gold, .sp-sec.dark .btn-gold, .kendra-strip .btn-gold, .ar-cta .btn-gold {
+  background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream) !important;
+}
+.bk-hero .btn-gold:hover, .section-dark .btn-gold:hover, .bk-next .btn-gold:hover, .ar-cta .btn-gold:hover { background: var(--red) !important; color: #fff !important; border-color: var(--red) !important; }
+.bk-hero .btn-ghost, .bk-next .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
+
+/* Book badge and proof card: no pill, no shadow */
+.book-badge { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; font-style: italic; }
+.proof { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--ink) !important; border-top: 6px solid var(--ink) !important; }
+.sp-kicker[style*="center"] { display: table !important; margin-left: auto !important; margin-right: auto !important; }
