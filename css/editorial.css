@@ -1,6 +1,6 @@
 /* Executive Translation: editorial redesign (Dec 2026)
    Loaded after each page's inline styles. Black-and-white like the ET logo,
-   newspaper typography, one accent: editor's red pencil.
+   newspaper typography, no color accent (red removed Dec 23, 2026 at Kendra's request).
    Fonts: Newsreader (headlines and reading text), Public Sans (labels, nav, buttons). */
 
 :root {
@@ -11,15 +11,16 @@
   --cream-mid: #f2f0eb;
   --cream-dark: #d9d6cf;
   --gold: #111111;
-  --gold-light: #f08a7e;
+  --gold-light: #d9d4ca;
   --gold-dark: #111111;
-  --gold-pale: rgba(179, 38, 30, .08);
+  --gold-pale: rgba(17, 17, 17, .05);
   --rule: rgba(17, 17, 17, .16);
   --white: #ffffff;
-  --red: #b3261e;
+  --red: #111111;
+  --hover: #45423d;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', system-ui, sans-serif;
-  --focus-ring: 0 0 0 3px rgba(179, 38, 30, .55);
+  --focus-ring: 0 0 0 3px rgba(17, 17, 17, .45);
 }
 
 body { background: var(--cream); color: var(--ink); }
@@ -29,7 +30,7 @@ h1, h2, h3, .pkg-name, .tier-name { font-family: var(--serif) !important; letter
 h1 { font-weight: 500 !important; letter-spacing: -.02em; }
 h2 { font-weight: 500 !important; }
 h1 em, h2 em { color: var(--ink-mid) !important; font-style: italic; }
-::selection { background: rgba(179, 38, 30, .18); }
+::selection { background: rgba(17, 17, 17, .12); }
 
 /* Kickers: a short rule and plain small caps instead of wide-tracked labels */
 .section-eyebrow, .hero-eyebrow, .logos-label, .hero-card-label, .reframe-label,
@@ -54,21 +55,21 @@ h1 em, h2 em { color: var(--ink-mid) !important; font-style: italic; }
 .nav-brand { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
 .nav-brand img { height: 52px !important; width: auto !important; }
 .nav-list a { font-family: var(--sans); letter-spacing: .04em !important; color: var(--ink) !important; }
-.nav-list a:hover { color: var(--red) !important; }
+.nav-list a:hover { color: var(--ink-light) !important; }
 .nav-list .nav-cta-link, .nav-cta-link { background: var(--ink) !important; color: #fff !important; border-radius: 0 !important; }
-.nav-list .nav-cta-link:hover, .nav-cta-link:hover { background: var(--red) !important; color: #fff !important; }
+.nav-list .nav-cta-link:hover, .nav-cta-link:hover { background: var(--hover) !important; color: #fff !important; }
 
-/* ---------- Buttons: square, black, red on hover ---------- */
+/* ---------- Buttons: square, black, dark gray on hover ---------- */
 .btn { border-radius: 0 !important; font-family: var(--sans) !important; letter-spacing: .05em !important; }
 .btn-gold, .btn-primary { background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; }
-.btn-gold:hover, .btn-primary:hover { background: var(--red) !important; border-color: var(--red) !important; box-shadow: none !important; transform: none !important; }
+.btn-gold:hover, .btn-primary:hover { background: var(--hover) !important; border-color: var(--hover) !important; box-shadow: none !important; transform: none !important; }
 .btn-ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--ink) !important; }
 .btn-ghost:hover { background: var(--ink) !important; color: #fff !important; }
 .section-dark .btn-ghost, .sp-sec.dark .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
 
 /* ---------- Links ---------- */
 main a:not(.btn):not(.nav-cta-link):not(.in-card) { text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--red) !important; }
+main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--ink-light) !important; }
 .section-dark a, .kendra-strip a { text-decoration-color: var(--gold-light) !important; }
 
 /* Section headlines: one consistent size */
@@ -143,9 +144,9 @@ main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--red) !imp
 .process, .process-step { border-radius: 0 !important; background: transparent !important; border-color: var(--ink) !important; }
 .process-num { color: var(--red) !important; font-family: var(--serif) !important; }
 
-/* Before/after translations use the red pencil */
+/* Before/after translations: black rule on the 'after' line */
 .ba .a, .reframe-col:last-child .reframe-item { border-left-color: var(--red) !important; }
-.ba .b, .struck { text-decoration-color: var(--red) !important; }
+.ba .b, .struck { text-decoration-color: rgba(17,17,17,.45) !important; }
 .ba .a-lab, .ar-pull, .sp-pull { border-left-color: var(--red) !important; }
 
 /* FAQ */
@@ -169,7 +170,7 @@ main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--red) !imp
 .bk-hero .btn-gold, .section-dark .btn-gold, .bk-next .btn-gold, .sp-sec.dark .btn-gold, .kendra-strip .btn-gold, .ar-cta .btn-gold {
   background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream) !important;
 }
-.bk-hero .btn-gold:hover, .section-dark .btn-gold:hover, .bk-next .btn-gold:hover, .ar-cta .btn-gold:hover { background: var(--red) !important; color: #fff !important; border-color: var(--red) !important; }
+.bk-hero .btn-gold:hover, .section-dark .btn-gold:hover, .bk-next .btn-gold:hover, .ar-cta .btn-gold:hover { background: #d9d4ca !important; color: #111 !important; border-color: #d9d4ca !important; }
 .bk-hero .btn-ghost, .bk-next .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
 
 /* Book badge and proof card: no pill, no shadow */
