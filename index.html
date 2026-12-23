@@ -1909,8 +1909,79 @@
     <!-- ===== SERVICES ===== -->
     <section class="section" id="services">
       <div class="wrap wrap--mid">
-        <p class="section-eyebrow">After the Sprint</p>
-        <h2>The full program.</h2>
+        <p class="section-eyebrow">Three ways to work together</p>
+        <h2>Choose the depth you need.</h2>
+        <style>
+          .cmp { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin:2.5rem 0 1.5rem; align-items:stretch; }
+          .cmp-card { position:relative; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--rule); padding:2rem 1.6rem; }
+          .cmp-card.feat { border:2px solid var(--ink); box-shadow:0 18px 40px rgba(20,18,16,.10); transform:translateY(-8px); }
+          .cmp-badge { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; padding:.35rem .9rem; white-space:nowrap; }
+          .cmp .cmp-name { font-family:var(--serif); font-size:1.6rem; font-weight:500; color:var(--ink); line-height:1.15; margin:0; }
+          .cmp .cmp-for { font-size:.92rem; color:var(--ink-mid); margin:.4rem 0 1rem; font-weight:500; }
+          .cmp .cmp-price { font-family:var(--serif); font-size:2.5rem; color:var(--ink); line-height:1; margin:0; }
+          .cmp .cmp-term { font-size:.85rem; color:var(--ink-light); margin:.4rem 0 1.2rem; }
+          .cmp-card ul { list-style:none; padding:1.1rem 0 0; margin:0 0 1.5rem; flex:1; border-top:1px solid var(--rule); }
+          .cmp .cmp-card li { font-size:.95rem; line-height:1.55; padding-left:1.4rem; position:relative; margin-bottom:.6rem; color:var(--ink-mid); }
+          .cmp-card li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:600; }
+          .cmp-card .btn { width:100%; text-align:center; justify-content:center; }
+          .cmp .cmp-note { font-size:.82rem; color:var(--ink-light); margin:.8rem 0 0; text-align:center; }
+          .cmp-choose { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:1.25rem 0; margin:0 0 3rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+          .cmp-choose p { font-size:.95rem; line-height:1.55; color:var(--ink-mid); margin:0; }
+          .cmp-choose strong { color:var(--ink); }
+          .cmp, .cmp-choose { width:min(1120px, calc(100vw - 3rem)); position:relative; left:50%; transform:translateX(-50%); }
+          .cmp-note a { color:var(--ink); }
+          @media (max-width:900px) { .cmp, .cmp-choose { grid-template-columns:1fr; gap:1.75rem; } .cmp-card.feat { transform:none; } }
+        </style>
+        <div class="cmp">
+          <div class="cmp-card">
+            <p class="cmp-name">Talk Prep Session</p>
+            <p class="cmp-for">For one moment already on the calendar</p>
+            <p class="cmp-price">$400</p>
+            <p class="cmp-term">One 50-minute session</p>
+            <ul>
+              <li>1:1 before a specific promotion conversation, interview, review or presentation</li>
+              <li>We rehearse your opening, your ask and the hardest question you could get</li>
+              <li>Written notes with your key lines within 24 hours</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://cal.com/kendra-weinisch-k8chdh/talk-prep-session" target="_blank">Book a Talk Prep Session</a>
+          </div>
+          <div class="cmp-card feat">
+            <span class="cmp-badge">Most clients start here</span>
+            <p class="cmp-name">Clarity Sprint</p>
+            <p class="cmp-for">For the story underneath every promotion conversation</p>
+            <p class="cmp-price">$1,000</p>
+            <p class="cmp-term">Two weeks</p>
+            <ul>
+              <li>I read your résumé, LinkedIn, latest review and target role</li>
+              <li>90-minute 1:1 Translation Session: your expertise, in next-level language</li>
+              <li>Written Translation Brief: positioning, three proof stories, ten line rewrites, a 30-day plan</li>
+              <li>30-minute follow-up before you use it</li>
+              <li>The $1,000 counts toward Executive Positioning</li>
+            </ul>
+            <a class="btn btn-gold" href="https://cal.com/kendra-weinisch-k8chdh/translation-session" target="_blank">Book your Clarity Sprint</a>
+            <p class="cmp-note">No sales call needed. <a href="/clarity-sprint">Full details</a></p>
+          </div>
+          <div class="cmp-card">
+            <p class="cmp-name">Executive Positioning</p>
+            <p class="cmp-for">For a promotion cycle or a search, start to finish</p>
+            <p class="cmp-price">$6,000</p>
+            <p class="cmp-term">Four sessions + 30 days of email support</p>
+            <ul>
+              <li>Four private 50-minute sessions</li>
+              <li>Leadership brand audit, positioning roadmap and narrative</li>
+              <li>Executive presence, interview and offer-negotiation prep</li>
+              <li>LinkedIn overhaul, networking strategy and a targeted search plan</li>
+              <li>$5,000 for Clarity Sprint clients</li>
+            </ul>
+            <a class="btn btn-ghost" href="#leap-pkg">See what's included</a>
+          </div>
+        </div>
+        <div class="cmp-choose">
+          <p><strong>Something specific in the next two weeks?</strong> Book a Talk Prep Session.</p>
+          <p><strong>Not sure how you're being read, or what story to tell?</strong> Start with the Clarity Sprint.</p>
+          <p><strong>Going after the title this cycle or in a search?</strong> Choose Executive Positioning.</p>
+        </div>
+        <h3 style="font-family:var(--serif); font-weight:500; font-size:1.6rem; margin-bottom:.75rem;">Executive Positioning, in full</h3>
         <p class="lead" style="margin-bottom:2rem;">For hands-on help through a promotion cycle or a search. Most clients start with the Clarity Sprint, and its $1,000 fee counts toward this program. You can also book it directly.</p>
         <div class="packages">
           <article class="pkg pkg--featured" id="leap-pkg">
