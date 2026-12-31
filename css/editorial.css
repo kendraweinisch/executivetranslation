@@ -1,182 +1,206 @@
-/* Executive Translation: editorial redesign (Dec 2026)
-   Loaded after each page's inline styles. Black-and-white like the ET logo,
-   newspaper typography, one accent: antique gold (Dec 23, 2026). Gold marks emphasis; buttons stay black.
-   Fonts: Newsreader (headlines and reading text), Public Sans (labels, nav, buttons). */
+/* Executive Translation: "private library" redesign (Dec 31, 2026)
+   Loaded after each page's inline styles; changes presentation only, never content.
+   Palette: warm paper cream, espresso ink, antique gold. Square corners, hairline rules,
+   no drop shadows, no gradients, no pills. Fonts: Newsreader (display and reading),
+   Public Sans (labels, navigation, buttons). */
 
 :root {
-  --ink: #111111;
-  --ink-mid: #2e2e2c;
-  --ink-light: #5a5a56;
-  --cream: #fbfaf7;
-  --cream-mid: #f2f0eb;
-  --cream-dark: #d9d6cf;
-  --gold: #111111;
-  --gold-light: #cdb07a;
-  --gold-dark: #111111;
-  --gold-pale: rgba(160, 123, 59, .08);
-  --rule: rgba(17, 17, 17, .16);
-  --white: #ffffff;
-  --accent: #a07b3b;        /* lines, rules, badges, check marks */
-  --accent-text: #86662d;   /* gold used as text on light backgrounds (passes contrast) */
-  --red: var(--accent);     /* legacy name used throughout this file */
-  --hover: #86662d;
+  --ink: #1f1b16;
+  --ink-mid: #3b342c;
+  --ink-light: #6c6257;
+  --cream: #f6f0e4;
+  --cream-mid: #eee5d3;
+  --cream-dark: #ddd0b6;
+  --panel: #fcf9f2;
+  --white: #fcf9f2;
+  --gold: #86662d;
+  --gold-dark: #6e5323;
+  --gold-light: #d2b77f;
+  --gold-pale: rgba(160, 123, 59, .10);
+  --accent: #a07b3b;
+  --accent-text: #86662d;
+  --line: #d3c29c;
+  --line-dark: rgba(210, 183, 127, .35);
+  --rule: rgba(31, 27, 22, .13);
+  --red: var(--accent);
+  --hover: #a07b3b;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', system-ui, sans-serif;
   --focus-ring: 0 0 0 3px rgba(160, 123, 59, .55);
 }
 
-body { background: var(--cream); color: var(--ink); }
+html { background: var(--cream); }
+body { background: var(--cream) !important; color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(160, 123, 59, .25); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 3px; }
 
 /* ---------- Type ---------- */
-h1, h2, h3, .pkg-name, .tier-name { font-family: var(--serif) !important; letter-spacing: -.01em; }
-h1 { font-weight: 500 !important; letter-spacing: -.02em; }
-h2 { font-weight: 500 !important; }
-h1 em, h2 em { color: var(--ink-mid) !important; font-style: italic; }
-::selection { background: rgba(160, 123, 59, .22); }
-
-/* Kickers: a short rule and plain small caps instead of wide-tracked labels */
-.section-eyebrow, .hero-eyebrow, .logos-label, .hero-card-label, .reframe-label,
-.pkg-includes-label, .sp-kicker, .ar-kicker, .bk-kicker, .footer-col-label {
-  font-family: var(--sans) !important;
-  font-size: .78rem !important;
-  font-weight: 700 !important;
-  letter-spacing: .06em !important;
-  text-transform: uppercase;
-  color: var(--ink) !important;
-}
-.section-eyebrow, .sp-kicker {
-  display: inline-block;
-  border-top: 3px solid var(--accent);
-  padding-top: .55rem;
-}
-.section-eyebrow--light, .sp-sec.dark .sp-kicker, .footer-col-label { color: var(--cream) !important; border-color: var(--gold-light) !important; }
-.hero-eyebrow::before { display: none !important; }
-
-/* ---------- Header and logo ---------- */
-.site-nav { background: rgba(251, 250, 247, .96) !important; border-bottom: 1px solid var(--ink) !important; box-shadow: none !important; }
-.nav-brand { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
-.nav-brand img { height: 52px !important; width: auto !important; }
-.nav-list a { font-family: var(--sans); letter-spacing: .04em !important; color: var(--ink) !important; }
-.nav-list a:hover { color: var(--accent-text) !important; }
-.nav-list .nav-cta-link, .nav-cta-link { background: var(--ink) !important; color: #fff !important; border-radius: 0 !important; }
-.nav-list .nav-cta-link:hover, .nav-cta-link:hover { background: var(--hover) !important; color: #fff !important; }
-
-/* ---------- Buttons: square, black, gold on hover ---------- */
-.btn { border-radius: 0 !important; font-family: var(--sans) !important; letter-spacing: .05em !important; }
-.btn-gold, .btn-primary { background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; }
-.btn-gold:hover, .btn-primary:hover { background: var(--hover) !important; border-color: var(--hover) !important; box-shadow: none !important; transform: none !important; }
-.btn-ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--ink) !important; }
-.btn-ghost:hover { background: var(--ink) !important; color: #fff !important; }
-.section-dark .btn-ghost, .sp-sec.dark .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
-
-/* ---------- Links ---------- */
-main a:not(.btn):not(.nav-cta-link):not(.in-card) { text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--accent-text) !important; }
-main a:not([class]):not([style]) { color: inherit; }
-.section-dark a, .kendra-strip a { text-decoration-color: var(--gold-light) !important; }
-
-/* Section headlines: one consistent size */
+h1, h2, h3, .pkg-name, .tier-name, .cmp-name { font-family: var(--serif) !important; color: var(--ink); letter-spacing: -.012em; }
+h1 { font-weight: 400 !important; letter-spacing: -.022em; line-height: 1.04 !important; }
+h2 { font-weight: 400 !important; line-height: 1.1 !important; }
+h3 { font-weight: 500 !important; }
+h1 em, h2 em { color: var(--gold) !important; font-style: italic; font-weight: 400; }
+p { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
 .clarity-content > h2, .problem-section h2, .scorecard-section h2, .faq-section h2, .book-section h2,
 .section > .wrap > h2, .section > .wrap--mid > h2, .section .wrap--narrow > h2 {
-  font-size: clamp(2rem, 4vw, 2.9rem) !important; line-height: 1.1 !important; font-weight: 500 !important; margin-bottom: 1rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem) !important; margin-bottom: 1.1rem;
 }
-.hero-strong-sub { color: var(--ink-mid) !important; font-family: var(--serif) !important; }
+.hero-strong-sub { color: var(--ink-mid) !important; font-family: var(--serif) !important; font-weight: 400 !important; }
 
-/* ---------- Boxes become ruled columns ---------- */
-.hero-card, .clarity-card, .pkg, .problem-card, .testimonial, .ld-card, .faq-book-card,
-.insight-highlight-box, .tier, .sp-who div, .in-card, .ba, .reframe {
-  border-radius: 0 !important;
-  box-shadow: none !important;
+/* Kickers: small capitals in gold, introduced by a short gold rule */
+.section-eyebrow, .hero-eyebrow, .logos-label, .hero-card-label, .reframe-label,
+.pkg-includes-label, .sp-kicker, .ar-kicker, .bk-kicker, .footer-col-label, .cmp-badge {
+  font-family: var(--sans) !important; font-size: .72rem !important; font-weight: 600 !important;
+  letter-spacing: .18em !important; text-transform: uppercase; color: var(--gold) !important;
 }
-.hero-card, .clarity-card, .pkg, .tier { border: 1px solid var(--ink) !important; border-top: 6px solid var(--ink) !important; background: var(--white) !important; }
-.pkg--featured, .tier.feat { border-color: var(--ink) !important; border-top-color: var(--red) !important; transform: none !important; }
-.pkg-badge, .tier-badge { background: var(--accent) !important; color: #111 !important; border-radius: 0 !important; }
-
-.problem-card, .sp-who div, .ld-card {
-  background: transparent !important;
-  border: 0 !important;
-  border-top: 1px solid currentColor !important;
-  padding: 1.1rem 0 0 !important;
+.section-eyebrow, .sp-kicker, .ar-kicker, .bk-kicker {
+  display: inline-flex !important; align-items: center; gap: .85rem; border: 0 !important; padding-top: 0 !important;
 }
+.section-eyebrow::before, .sp-kicker::before, .ar-kicker::before, .bk-kicker::before {
+  content: "" !important; display: block !important; width: 2.25rem; height: 1px; background: var(--accent);
+  position: static !important; margin: 0 !important; flex: none;
+}
+.sp-kicker[style*="center"] { display: flex !important; justify-content: center; }
+.section-eyebrow--light, .sp-sec.dark .sp-kicker, .bk-hero .bk-kicker, .footer-col-label { color: var(--gold-light) !important; }
+.section-eyebrow--light::before, .sp-sec.dark .sp-kicker::before, .bk-hero .bk-kicker::before { background: var(--gold-light) !important; }
+.hero-eyebrow::before { display: none !important; }
+.logos-label { color: var(--ink-light) !important; }
 
-/* ---------- Sections: one paper colour, separated by rules ---------- */
-.section, .section-alt, .clarity-section, .scorecard-section, .faq-section, .book-section,
-.problem-section, .sp-sec, .sp-sec.alt, .hero, .sp-hero, .ar-hero, #ld-budget {
-  background: var(--cream) !important;
-  background-image: none !important;
+/* ---------- Header ---------- */
+.site-nav {
+  background: rgba(246, 240, 228, .95) !important; border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 3px 0 -2px var(--line) !important; backdrop-filter: saturate(1.2) blur(6px);
+}
+.nav-brand { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+.nav-brand img { height: 52px !important; width: auto !important; }
+.nav-list a { font-family: var(--sans); font-size: .74rem !important; font-weight: 500 !important; letter-spacing: .14em !important; color: var(--ink) !important; }
+.nav-list a:not(.nav-cta-link):hover { color: var(--gold) !important; }
+.nav-list .nav-cta-link, .nav-cta-link {
+  background: var(--ink) !important; color: var(--cream) !important; border: 1px solid var(--ink) !important; border-radius: 0 !important;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(210, 183, 127, .55) !important;
+}
+.nav-list .nav-cta-link:hover, .nav-cta-link:hover { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--ink) !important; box-shadow: none !important; }
+
+/* ---------- Buttons: square, espresso with a fine gold inner line ---------- */
+.btn { border-radius: 0 !important; font-family: var(--sans) !important; font-size: .78rem !important; font-weight: 600 !important; letter-spacing: .14em !important; transition: background .2s, color .2s, border-color .2s !important; }
+.btn-gold, .btn-primary {
+  background: var(--ink) !important; color: var(--cream) !important; border: 1px solid var(--ink) !important;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(210, 183, 127, .6) !important;
+}
+.btn-gold:hover, .btn-primary:hover { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--ink) !important; box-shadow: none !important; transform: none !important; }
+.btn-ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--ink) !important; box-shadow: none !important; }
+.btn-ghost:hover { background: var(--ink) !important; color: var(--cream) !important; }
+
+/* ---------- Links ---------- */
+main a:not(.btn):not(.nav-cta-link):not(.in-card) { text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main a:not(.btn):not(.nav-cta-link):not(.in-card):hover { color: var(--gold) !important; }
+main a:not([class]):not([style]) { color: inherit; }
+
+/* ---------- Sections: paper and a deeper cream band, divided by gold hairlines ---------- */
+.section, .clarity-section, .book-section, .problem-section, .sp-sec, .hero, .sp-hero, .ar-hero {
+  background: var(--cream) !important; background-image: none !important;
+}
+.section-alt, .logos-section, .scorecard-section, .faq-section, .sp-sec.alt, #ld-budget, #process {
+  background: var(--cream-mid) !important; background-image: none !important;
 }
 .section + .section, .clarity-section, .scorecard-section, .faq-section, .book-section,
-.problem-section, #ld-budget, .sp-sec, #services, #process { border-top: 1px solid var(--ink); }
-.logos-section { background: var(--cream) !important; border-top: 1px solid var(--ink) !important; border-bottom: 0 !important; }
-.logos-grid img { filter: grayscale(1) contrast(1.2); opacity: .75; }
+.problem-section, #ld-budget, .sp-sec, #services, #process, .logos-section {
+  border-top: 1px solid var(--line) !important; border-bottom: 0 !important;
+}
+.hero, .sp-hero, .ar-hero { border-bottom: 1px solid var(--line); box-shadow: 0 4px 0 -3px var(--line); }
 
-/* Problem section was dark: now paper, black text */
-.problem-section, .problem-section h2, .problem-section h3, .problem-section p { color: var(--ink) !important; }
-.problem-section p { color: var(--ink-mid) !important; }
-.problem-section .section-eyebrow { color: var(--ink) !important; border-color: var(--accent) !important; }
+/* Client logos: warm monochrome, printed onto the band */
+.logos-grid img { filter: grayscale(1) sepia(.35) contrast(1.05); opacity: .62; mix-blend-mode: multiply; transition: opacity .2s; }
+.logos-grid img:hover { opacity: .9; }
+
+/* ---------- Cards: paper panels with a gold head rule ---------- */
+.hero-card, .clarity-card, .pkg, .problem-card, .testimonial, .ld-card, .faq-book-card,
+.insight-highlight-box, .tier, .sp-who div, .in-card, .ba, .reframe, .cmp-card, .proof {
+  border-radius: 0 !important; box-shadow: none !important;
+}
+.hero-card, .clarity-card, .pkg, .tier, .cmp-card, .proof, .faq-book-card, .insight-highlight-box, .in-card {
+  background: var(--panel) !important; border: 1px solid var(--line) !important; border-top: 3px solid var(--accent) !important;
+}
+/* The recommended option and the hero panel: a double frame, like a certificate */
+.pkg--featured, .tier.feat, .cmp-card.feat, .hero-card {
+  border: 1px solid var(--accent) !important; border-top: 3px solid var(--accent) !important;
+  outline: 1px solid var(--line); outline-offset: 6px; transform: none !important; box-shadow: none !important;
+}
+.cmp-card.feat { background: #fffdf7 !important; }
+.pkg-badge, .tier-badge, .cmp-badge {
+  background: var(--ink) !important; color: var(--gold-light) !important; border-radius: 0 !important;
+  border: 1px solid var(--accent) !important; padding: .4rem .95rem !important;
+}
+.cmp .cmp-price, .pkg-amount { font-family: var(--serif) !important; font-weight: 400 !important; color: var(--ink) !important; }
+.cmp-card ul, .cmp-choose { border-color: var(--line) !important; }
+.cmp-card li::before, .pkg-inc::before, .scorecard-list li::before { color: var(--accent) !important; }
+
+.problem-card, .sp-who div, .ld-card {
+  background: transparent !important; border: 0 !important; border-top: 1px solid var(--accent) !important; padding: 1.1rem 0 0 !important;
+}
 .problem-card h3 { color: var(--ink) !important; font-style: italic; }
-.reframe { background: var(--white) !important; border: 1px solid var(--ink) !important; }
+.problem-section, .problem-section h2, .problem-section h3 { color: var(--ink) !important; }
+.problem-section p { color: var(--ink-mid) !important; }
+
+/* Before → after: the 'after' column carries the gold */
+.reframe { background: var(--panel) !important; border: 1px solid var(--line) !important; border-top: 3px solid var(--accent) !important; }
 .reframe-item { border-radius: 0 !important; }
-.reframe-col:last-child .reframe-item { background: var(--white) !important; border: 1px solid var(--ink) !important; border-left: 4px solid var(--red) !important; color: var(--ink) !important; }
-.reframe-col:first-child .reframe-item { background: transparent !important; }
-
-/* Testimonials: the one dark band, set as pull quotes */
-.section-dark { background: var(--ink) !important; }
-.section-dark h2 { color: var(--cream) !important; }
-.testimonial {
-  background: transparent !important;
-  border: 0 !important;
-  border-top: 1px solid rgba(251, 250, 247, .45) !important;
-  padding: 1.5rem 0 0 !important;
-}
-.testimonial-text {
-  font-family: var(--serif) !important;
-  font-size: 1.22rem !important;
-  line-height: 1.5 !important;
-  color: var(--cream) !important;
-}
-.testimonial-text::before { content: "\201C"; display: block; font-family: var(--serif); font-size: 4rem; line-height: .6; color: var(--gold-light); margin-bottom: .5rem; }
-.testimonial-author a { color: var(--cream) !important; font-family: var(--sans); font-size: .85rem; font-weight: 600; letter-spacing: .02em; }
-
-/* About strip */
-.kendra-strip { background: var(--ink) !important; border-top: 1px solid rgba(251, 250, 247, .2); }
-.kendra-avatar, .kendra-avatar img { border-radius: 0 !important; }
-.kendra-avatar { border: 0 !important; }
+.reframe-col:first-child .reframe-item { background: transparent !important; border-color: var(--rule) !important; color: var(--ink-light) !important; }
+.reframe-col:last-child .reframe-item { background: #fffdf7 !important; border: 1px solid var(--line) !important; border-left: 3px solid var(--accent) !important; color: var(--ink) !important; }
+.reframe-arrow { color: var(--accent) !important; }
+.ba .a, .ba .a-lab, .ar-pull, .sp-pull { border-left-color: var(--accent) !important; }
+.ba .b, .struck { text-decoration-color: rgba(31, 27, 22, .4) !important; }
 
 /* Method steps */
-.process, .process-step { border-radius: 0 !important; background: transparent !important; border-color: var(--ink) !important; }
-.process-num { color: var(--red) !important; font-family: var(--serif) !important; }
+.process, .process-step { border-radius: 0 !important; background: transparent !important; border-color: var(--line) !important; }
+.process-num { color: var(--accent) !important; font-family: var(--serif) !important; font-style: italic; font-weight: 400 !important; }
+.ba .a-lab, .clarity-day { color: var(--gold) !important; }
 
-/* Before/after translations: gold rule on the 'after' line */
-.ba .a, .reframe-col:last-child .reframe-item { border-left-color: var(--red) !important; }
-.ba .b, .struck { text-decoration-color: rgba(17,17,17,.45) !important; }
-.ba .a-lab, .ar-pull, .sp-pull { border-left-color: var(--red) !important; }
+/* FAQ: ruled entries, not boxes */
+.faq-item { border-radius: 0 !important; background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; box-shadow: none !important; }
+.faq-item:first-child { border-top: 1px solid var(--line) !important; }
+.faq-question { font-family: var(--serif) !important; font-size: 1.15rem !important; font-weight: 400 !important; color: var(--ink) !important; background: transparent !important; }
+.faq-question .icon { color: var(--accent) !important; }
 
-/* FAQ */
-.faq-item { border-radius: 0 !important; border-color: var(--ink) !important; }
-.ba .a-lab, .process-num, .clarity-day, .pkg-inc::before { color: var(--accent-text) !important; }
+/* Forms */
+input, select, textarea { border-radius: 0 !important; border-color: var(--line) !important; background: var(--panel) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent) !important; box-shadow: var(--focus-ring) !important; outline: none; }
 
-/* Footer */
-.footer-top { background: var(--ink) !important; }
-.footer-brand-img { height: 56px !important; width: auto !important; background: none !important; padding: 0 !important; border: 0 !important; }
-.footer-cta-box { border-radius: 0 !important; background: transparent !important; border: 1px solid rgba(251, 250, 247, .3) !important; }
-.footer-cta-box .btn { background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream) !important; }
-.footer-bottom { background: #000 !important; }
-.footer-bottom, .footer-copy { color: rgba(251, 250, 247, .6) !important; }
+/* ---------- Dark bands: espresso with gold ---------- */
+.section-dark, .kendra-strip, .bk-hero, .bk-next, .bk-intl, .sp-sec.dark, .ar-cta { background: var(--ink) !important; }
+.section-dark, .kendra-strip, .sp-sec.dark, .bk-next, .ar-cta { border-top: 1px solid var(--accent) !important; }
+.section-dark h2, .section-dark h3, .sp-sec.dark h2, .bk-next h2, .ar-cta h2, .bk-hero h1 { color: var(--cream) !important; }
+.section-dark h2 em, .sp-sec.dark h2 em, .bk-hero h1 em { color: var(--gold-light) !important; }
+.section-dark a, .kendra-strip a, .sp-sec.dark a:not(.btn) { text-decoration-color: var(--gold-light) !important; }
+.testimonial { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line-dark) !important; padding: 1.6rem 0 0 !important; }
+.testimonial-text { font-family: var(--serif) !important; font-size: 1.22rem !important; line-height: 1.55 !important; color: var(--cream) !important; font-weight: 300; }
+.testimonial-text::before { content: "\201C"; display: block; font-family: var(--serif); font-style: italic; font-size: 4.2rem; line-height: .55; color: var(--gold-light); margin-bottom: .6rem; }
+.testimonial-author a, .testimonial-author { color: var(--gold-light) !important; font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.kendra-avatar, .kendra-avatar img { border-radius: 0 !important; }
+.kendra-avatar { border: 1px solid var(--gold-light) !important; padding: 4px; background: transparent !important; }
 
-/* Byline under the homepage headline */
-.byline { font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; color: var(--ink-light); margin-bottom: 1.5rem; }
-.byline strong { color: var(--ink); font-weight: 700; }
-.byline a { color: var(--accent-text); }
-
-/* Dark bands: invert buttons */
-.bk-hero .btn-gold, .section-dark .btn-gold, .bk-next .btn-gold, .sp-sec.dark .btn-gold, .kendra-strip .btn-gold, .ar-cta .btn-gold {
+.bk-hero .btn-gold, .section-dark .btn-gold, .bk-next .btn-gold, .sp-sec.dark .btn-gold, .kendra-strip .btn-gold, .ar-cta .btn-gold, .footer-cta-box .btn {
   background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream) !important;
+  box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px rgba(160, 123, 59, .7) !important;
 }
-.bk-hero .btn-gold:hover, .section-dark .btn-gold:hover, .bk-next .btn-gold:hover, .ar-cta .btn-gold:hover { background: var(--gold-light) !important; color: #111 !important; border-color: var(--gold-light) !important; }
-.bk-hero .btn-ghost, .bk-next .btn-ghost { color: var(--cream) !important; border-color: var(--cream) !important; }
+.bk-hero .btn-gold:hover, .section-dark .btn-gold:hover, .bk-next .btn-gold:hover, .sp-sec.dark .btn-gold:hover, .kendra-strip .btn-gold:hover, .ar-cta .btn-gold:hover, .footer-cta-box .btn:hover {
+  background: var(--gold-light) !important; color: var(--ink) !important; border-color: var(--gold-light) !important; box-shadow: none !important;
+}
+.section-dark .btn-ghost, .sp-sec.dark .btn-ghost, .bk-hero .btn-ghost, .bk-next .btn-ghost, .ar-cta .btn-ghost { color: var(--cream) !important; border-color: var(--gold-light) !important; }
+.section-dark .btn-ghost:hover, .sp-sec.dark .btn-ghost:hover, .bk-hero .btn-ghost:hover, .bk-next .btn-ghost:hover, .ar-cta .btn-ghost:hover { background: var(--gold-light) !important; color: var(--ink) !important; }
 
-/* Book badge and proof card: no pill, no shadow */
-.book-badge { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; font-style: italic; }
-.proof { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--ink) !important; border-top: 6px solid var(--ink) !important; }
-.sp-kicker[style*="center"] { display: table !important; margin-left: auto !important; margin-right: auto !important; }
+/* ---------- Footer ---------- */
+.footer-top { background: var(--ink) !important; border-top: 3px solid var(--accent); }
+.footer-brand-img { height: 56px !important; width: auto !important; background: none !important; padding: 0 !important; border: 0 !important; }
+.footer-cta-box { border-radius: 0 !important; background: transparent !important; border: 1px solid var(--line-dark) !important; }
+.footer-nav a:hover { color: var(--gold-light) !important; }
+.footer-bottom { background: #17140f !important; border-top: 1px solid var(--line-dark); }
+.footer-bottom, .footer-copy { color: rgba(246, 240, 228, .58) !important; }
+
+/* ---------- Small pieces ---------- */
+.byline { font-family: var(--sans); font-size: .8rem; letter-spacing: .02em; color: var(--ink-light); margin-bottom: 1.5rem; }
+.byline strong { color: var(--ink); font-weight: 600; }
+.byline a { color: var(--gold); }
+.book-badge { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; font-style: italic; color: var(--gold) !important; }
+.kendra-strip-link { color: var(--gold-light) !important; }
