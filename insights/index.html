@@ -1674,6 +1674,13 @@
     .in-card h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; color: var(--ink); margin-bottom: .5rem; }
     .in-card p { color: var(--ink-mid); line-height: 1.6; }
     .in-card span { display: inline-block; margin-top: .9rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+    .ar-table { width: 100%; border-collapse: collapse; margin: .5rem 0 1.6rem; font-size: .98rem; line-height: 1.55; }
+    .ar-table th { text-align: left; font-family: var(--sans, inherit); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold-dark); border-bottom: 1px solid var(--gold); padding: .55rem .7rem; }
+    .ar-table td { border-bottom: 1px solid var(--rule); padding: .7rem; vertical-align: top; color: var(--ink-mid); }
+    .ar-table td:first-child { color: var(--ink); font-weight: 600; }
+    .ar-note { font-size: .92rem !important; color: var(--ink-light) !important; font-style: italic; }
+    @media (max-width: 640px) { .ar-table, .ar-table tbody, .ar-table tr, .ar-table td { display: block; } .ar-table thead { display: none; }
+      .ar-table tr { border-bottom: 1px solid var(--rule); padding: .6rem 0; } .ar-table td { border: 0; padding: .2rem 0; } }
   </style>
   <link rel="stylesheet" href="/css/editorial.css">
 </head>
@@ -1711,6 +1718,7 @@
     </section>
     <section>
       <div class="ar-wrap in-list">
+        <a class="in-card" href="/insights/how-to-choose-a-public-speaking-coach"><h2>How to Choose a Public Speaking Coach (and What It Should Cost)</h2><p>“Public speaking coach” covers everything from wedding toasts to TED talks. Here’s how to find the right help for the moment on your calendar, and what it should cost.</p><span>Read →</span></a>
         <a class="in-card" href="/insights/presenting-in-english-second-language"><h2>Presenting to Executives in English as a Second Language</h2><p>You don’t need a new accent or a bigger vocabulary to present well to US leadership. You need a structure the room can follow, and a first minute you never have to think about.</p><span>Read →</span></a>
         <a class="in-card" href="/insights/handle-tough-questions-presentation"><h2>How to Handle Tough Questions After a Presentation</h2><p>The presentation is the part you rehearsed. The questions are where the room decides whether you own the topic. Here is how to prepare for them, and what to say when you can’t answer.</p><span>Read →</span></a>
         <a class="in-card" href="/insights/public-speaking-for-engineers"><h2>Public Speaking for Engineers: How to Present to Executives</h2><p>Most public speaking advice is about nerves and eye contact. Engineers presenting to executives have a different problem: the room decides in the first minute whether you sound like the person who owns the decision.</p><span>Read →</span></a>
